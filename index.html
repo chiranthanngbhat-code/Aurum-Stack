@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Aurum Stack</title>
+<meta name="description" content="Aurum Stack: a guide to BCA and computer applications, careers and student projects.">
+<style>
+/* ===== Theme tokens (switched via data-theme on <html>) ===== */
+:root, [data-theme="midnight"]{
+  --bg:#0b0d12; --bg2:#12151d; --card:#171b25; --line:#2a2f3c;
+  --text:#f3efe6; --muted:#a7a29a; --accent:#d4af37; --accent2:#f5e6b3; --btn-text:#0b0d12;
+}
+[data-theme="emerald"]{
+  --bg:#f7f5ef; --bg2:#eef3ee; --card:#ffffff; --line:#d9e2da;
+  --text:#14302a; --muted:#5b6f67; --accent:#0f6b52; --accent2:#c9a54a; --btn-text:#ffffff;
+}
+[data-theme="burgundy"]{
+  --bg:#1a0b10; --bg2:#240f17; --card:#2c1520; --line:#4a2633;
+  --text:#f6ecee; --muted:#c7aeb5; --accent:#e8c7a0; --accent2:#b5485c; --btn-text:#1a0b10;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+img{max-width:100%}
+
+/* ===== Header / nav ===== */
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font-size:1.35rem;letter-spacing:.08em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.brand span{color:var(--text)}
+.menu{display:flex;gap:4px;flex-wrap:wrap}
+.menu a{color:var(--muted);padding:8px 10px;border-radius:8px;font-size:.92rem;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+.menu a:hover,.menu a.active{color:var(--accent);background:var(--card)}
+.themes{display:flex;gap:6px;align-items:center;font-family:system-ui,Segoe UI,Roboto,sans-serif;font-size:.8rem;color:var(--muted)}
+.swatch{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.swatch.on{border-color:var(--text)}
+.swatch.midnight{background:linear-gradient(135deg,#0b0d12 50%,#d4af37 50%)}
+.swatch.emerald{background:linear-gradient(135deg,#f7f5ef 50%,#0f6b52 50%)}
+.swatch.burgundy{background:linear-gradient(135deg,#1a0b10 50%,#e8c7a0 50%)}
+
+/* ===== Hero & sections ===== */
+.hero{padding:96px 0 80px;text-align:center;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%)}
+.hero .kicker{font-family:system-ui,Segoe UI,Roboto,sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;color:var(--accent)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:14px 0;font-weight:400;line-height:1.15}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero p.lead{max-width:640px;margin:0 auto;color:var(--muted);font-size:1.1rem}
+.btn{display:inline-block;margin:24px 6px 0;padding:12px 26px;border-radius:999px;background:var(--accent);color:var(--btn-text);font-family:system-ui,Segoe UI,Roboto,sans-serif;font-weight:600;letter-spacing:.03em}
+.btn:hover{color:var(--btn-text);filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{color:var(--accent)}
+
+.page-hero{padding:70px 0 40px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.page-hero h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:400;margin:6px 0 10px}
+.page-hero p{color:var(--muted);max-width:720px;margin:0}
+.crumb{font-family:system-ui,Segoe UI,Roboto,sans-serif;font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+
+section.block{padding:64px 0}
+section.block.alt{background:var(--bg2)}
+.eyebrow{font-family:system-ui,Segoe UI,Roboto,sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;color:var(--accent)}
+h2.title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400;margin:8px 0 18px}
+h3{font-weight:400;font-size:1.3rem;margin:0 0 8px;color:var(--accent2)}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+
+/* ===== Cards & grids ===== */
+.grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:700px){.grid.c2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card .num{font-family:system-ui,Segoe UI,Roboto,sans-serif;font-size:.8rem;color:var(--accent);letter-spacing:.1em}
+.card p{color:var(--muted);font-size:.97rem}
+.stat{text-align:center;padding:22px}
+.stat b{display:block;font-size:2.2rem;color:var(--accent);font-weight:400}
+.stat span{font-family:system-ui,Segoe UI,Roboto,sans-serif;font-size:.85rem;color:var(--muted)}
+
+/* ===== Lists, tables, quotes ===== */
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line);color:var(--muted)}
+ul.check li::before{content:"";position:absolute;left:0;top:16px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+table.t{width:100%;border-collapse:collapse;font-family:system-ui,Segoe UI,Roboto,sans-serif;font-size:.93rem;background:var(--card);border-radius:12px;overflow:hidden}
+table.t th,table.t td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+table.t th{color:var(--accent);font-weight:600;background:var(--bg2)}
+blockquote{margin:0;padding:24px 28px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0;font-style:italic;font-size:1.1rem}
+blockquote cite{display:block;margin-top:10px;font-style:normal;font-family:system-ui,Segoe UI,Roboto,sans-serif;font-size:.85rem;color:var(--muted)}
+
+/* ===== Forms ===== */
+form.lux{display:grid;gap:14px;max-width:620px}
+form.lux label{font-family:system-ui,Segoe UI,Roboto,sans-serif;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+form.lux input,form.lux select,form.lux textarea{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit}
+form.lux textarea{min-height:130px;resize:vertical}
+form.lux input:focus,form.lux select:focus,form.lux textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+button.btn{border:0;cursor:pointer;font-size:1rem}
+.note{font-family:system-ui,Segoe UI,Roboto,sans-serif;font-size:.9rem;color:var(--accent);min-height:1.4em}
+
+/* ===== Accordion (FAQ) ===== */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;color:var(--text);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--accent);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"-"}
+details p{margin:12px 0 0;color:var(--muted)}
+
+/* ===== Timeline ===== */
+.timeline{border-left:1px solid var(--accent);padding-left:26px;margin-left:8px}
+.timeline .step{position:relative;margin-bottom:28px}
+.timeline .step::before{content:"";position:absolute;left:-32px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.timeline .step h3{margin-bottom:4px}
+
+/* ===== Footer ===== */
+footer.site{background:var(--bg2);border-top:1px solid var(--line);padding:44px 0 28px;margin-top:40px;font-family:system-ui,Segoe UI,Roboto,sans-serif;font-size:.9rem;color:var(--muted)}
+footer.site .cols{display:grid;gap:28px;grid-template-columns:1fr}
+@media(min-width:760px){footer.site .cols{grid-template-columns:2fr 1fr 1fr}}
+footer.site h4{color:var(--accent);margin:0 0 10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem}
+footer.site a{display:block;color:var(--muted);margin:4px 0}
+footer.site a:hover{color:var(--accent)}
+.copy{text-align:center;margin-top:28px;font-size:.8rem;color:var(--muted)}
+
+@media(max-width:700px){.hero{padding:70px 0 56px}.menu a{padding:6px 8px;font-size:.85rem}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="index.html">Aurum <span>Stack</span></a>
+  <nav class="menu"><a href="index.html">Home</a><a href="about.html">About</a><a href="courses.html">Courses</a><a href="programming.html">Programming</a><a href="web-development.html">Web Dev</a><a href="database.html">Databases</a><a href="networking.html">Networking</a><a href="projects.html">Projects</a><a href="career.html">Careers</a><a href="contact.html">Contact</a></nav>
+  <div class="themes" aria-label="Colour theme">
+    <span>Theme</span>
+    <button class="swatch midnight" data-theme="midnight" title="Midnight Gold"></button>
+    <button class="swatch emerald" data-theme="emerald" title="Emerald Ivory"></button>
+    <button class="swatch burgundy" data-theme="burgundy" title="Burgundy Champagne"></button>
+  </div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="kicker">Bachelor of Computer Applications</div>
+  <h1>Build the future, <em>one line of code</em> at a time.</h1>
+  <p class="lead">Your complete companion for BCA: the syllabus, programming and web skills, databases, networking, real student projects and the path to a rewarding career.</p>
+  <a class="btn" href="courses.html">Explore the course</a><a class="btn ghost" href="projects.html">See student projects</a>
+</div></section><section class="block"><div class="wrap"><div class="eyebrow">Why BCA</div><h2 class="title">Everything a computer professional needs, in one place</h2><div class="grid c3"><div class="card"><div class="num">01</div><h3>Strong foundations</h3><p>Programming, data structures, operating systems and mathematics that every software role depends on.</p></div><div class="card"><div class="num">02</div><h3>Hands-on projects</h3><p>Build working web apps, databases and tools that you can show in interviews and on your resume.</p></div><div class="card"><div class="num">03</div><h3>Clear career paths</h3><p>From software developer and web designer to data analyst, tester and an MCA or MBA next step.</p></div></div></div></section><section class="block alt"><div class="wrap"><div class="eyebrow">At a glance</div><h2 class="title">The BCA journey in numbers</h2><div class="grid c4" style="margin-top:8px"><div class="card stat"><b>3 yrs</b><span>Typical programme length</span></div><div class="card stat"><b>6</b><span>Semesters of core study</span></div><div class="card stat"><b>10+</b><span>Core subjects covered</span></div><div class="card stat"><b>17</b><span>Guides on this site</span></div></div></div></section><section class="block"><div class="wrap"><div class="eyebrow">Start here</div><h2 class="title">Choose your path</h2><div class="grid c3"><div class="card"><div class="num">01</div><h3>Programming</h3><p>Learn C, Java and Python with clear, practical examples.</p></div><div class="card"><div class="num">02</div><h3>Web development</h3><p>HTML, CSS, JavaScript and how modern websites actually work.</p></div><div class="card"><div class="num">03</div><h3>Databases</h3><p>Design tables, write SQL and understand normalisation.</p></div></div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h4>Aurum Stack</h4><p>A complete guide to Bachelor of Computer Applications, programming, databases, networking, careers and student projects.</p></div>
+    <div><h4>Explore</h4><a href="courses.html">Courses</a><a href="programming.html">Programming</a><a href="database.html">Databases</a><a href="networking.html">Networking</a></div>
+    <div><h4>Students</h4><a href="projects.html">Projects</a><a href="career.html">Careers</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  </div>
+  <div class="copy">&copy; <span id="year">2026</span> Aurum Stack. Built with HTML, CSS and JavaScript.</div>
+</div></footer>
+<script>
+(function () {
+  "use strict";
+  var THEME_KEY = "bca-theme";
+  var root = document.documentElement;
+
+  // Apply saved theme (default: midnight gold)
+  var saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+  setTheme(saved || "midnight", false);
+
+  function setTheme(name, persist) {
+    root.setAttribute("data-theme", name);
+    document.querySelectorAll(".swatch").forEach(function (s) {
+      s.classList.toggle("on", s.getAttribute("data-theme") === name);
+    });
+    if (persist) { try { localStorage.setItem(THEME_KEY, name); } catch (e) {} }
+  }
+
+  document.querySelectorAll(".swatch").forEach(function (s) {
+    s.addEventListener("click", function () { setTheme(s.getAttribute("data-theme"), true); });
+  });
+
+  // Highlight current page in menu
+  var here = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".menu a").forEach(function (a) {
+    if (a.getAttribute("href") === here) a.classList.add("active");
+  });
+
+  // Contact form: validate and show a confirmation (no server needed)
+  var form = document.getElementById("contactForm");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = form.name.value.trim();
+      var email = form.email.value.trim();
+      var msg = form.message.value.trim();
+      var note = document.getElementById("formNote");
+      if (!name || !/^\S+@\S+\.\S+$/.test(email) || msg.length < 10) {
+        note.textContent = "Please enter your name, a valid email and a message of at least 10 characters.";
+        return;
+      }
+      note.textContent = "Thank you, " + name + ". Your message has been noted. We will reply to " + email + " within two working days.";
+      form.reset();
+    });
+  }
+
+  // Course finder on courses page
+  var finder = document.getElementById("finder");
+  if (finder) {
+    finder.addEventListener("change", function () {
+      var v = finder.value;
+      document.querySelectorAll("[data-interest]").forEach(function (el) {
+        el.style.display = (v === "all" || el.getAttribute("data-interest") === v) ? "" : "none";
+      });
+    });
+  }
+
+  // Year in footer
+  var y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+})();
+
+</script>
+</body>
+</html>
